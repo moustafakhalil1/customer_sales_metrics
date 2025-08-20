@@ -1,0 +1,73 @@
+<odoo>
+
+    <record id="res_partner_customer_metrics_form_view" model="ir.ui.view">
+        <field name="name">res partner customer_metrics form</field>
+        <field name="model">res.partner.customer_metrics</field>
+        <field name="arch" type="xml">
+            <form string="Order Form">
+                <group>
+                    <group>
+                        <field name="customer_id"/>
+                        <field name="total_sales"/>
+                        <field name="order_count"/>
+                    </group>
+                </group>
+            </form>
+        </field>
+    </record>
+    <record id="res_partner_customer_metrics_tree_view" model="ir.ui.view">
+        <field name="name">res partner customer_metrics form</field>
+        <field name="model">res.partner.customer_metrics</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="customer_id"/>
+                <field name="total_sales"/>
+                <field name="order_count"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_customer_metrics_kanban" model="ir.ui.view">
+        <field name="name">res.partner.customer_metrics.kanban</field>
+        <field name="model">res.partner.customer_metrics</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="customer_id"/>
+                <field name="total_sales"/>
+                <field name="order_count"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <field name="customer_id"/>
+                            </div>
+                            <div class="o_kanban_details">
+                                <ul>
+                                    <li>
+                                        <t>Total Sales:</t>
+                                        <field name="total_sales"/>
+                                    </li>
+                                    <li>
+                                        <t>Order Count:</t>
+                                        <field name="order_count"/>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <record id="res_partner_customer_metrics_action" model="ir.actions.act_window">
+        <field name="name">Res Partner Customer Metrics</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.partner.customer_metrics</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+    <menuitem id="res_partner_customer_metrics_root" name="Customer sales metrics"/>
+    <menuitem id="res_partner_customer_metrics_menu" name="Customer Metrics" parent="res_partner_customer_metrics_root"
+              action="res_partner_customer_metrics_action"/>
+</odoo>

@@ -1,0 +1,13 @@
+<odoo>
+    <record id="action_custom_customer_dashboard" model="ir.actions.client">
+        <field name="name">Customer Dashboard</field>
+        <field name="tag">customer_dashboard</field>
+        <field name="target">fullscreen</field>
+    </record>
+
+    <menuitem id="menu_customer_dashboard"
+              name="Top 5 Customers"
+              parent="sale.sale_menu_root"
+              action="action_custom_customer_dashboard"
+              sequence="100"/>
+</odoo>

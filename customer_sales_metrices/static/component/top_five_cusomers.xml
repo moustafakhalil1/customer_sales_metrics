@@ -1,0 +1,50 @@
+<templates xml:space="preserve">
+    <t t-name="topcustomer">
+        <div class="container-fluid">
+            <!-- Placeholder where JS will inject customer cards -->
+            <div class="table_view"></div>
+        </div>
+    </t>
+
+    <t t-name="customer_sales_metrices.CustomerKanbanDashboard">
+        <div class="o_dashboard_kanban_view container-fluid mt-4">
+            <h3 class="text-center mb-4">Top 5 Customers by Sales</h3>
+            <div class="o_kanban_view d-flex flex-wrap justify-content-center">
+                <t t-foreach="customers" t-as="customer">
+                    <div class="o_kanban_record border rounded p-3 m-2 shadow-sm"
+                         style="width: 300px; background-color: #ffffff;">
+                        <div class="oe_kanban_global_click d-flex flex-column h-100">
+                            <div class="o_kanban_record_top mb-2">
+                                <h4 class="mt-0 text-primary">
+                                    <t t-esc="customer.customer_name"/>
+                                </h4>
+                            </div>
+                            <div class="o_kanban_details flex-grow-1">
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-1">
+                                        <strong>Customer Name:</strong>
+                                          <span class="float-end text-success fw-bold">
+                                            <t t-esc="customer.customer"/>
+                                        </span>
+                                    </li>
+                                    <li class="mb-1">
+                                        <strong>Total Sales:</strong>
+                                        <span class="float-end text-success fw-bold">
+                                            <t t-esc="customer.total_sales"/>
+                                        </span>
+                                    </li>
+                                    <li>
+                                        <strong>Order Count:</strong>
+                                        <span class="float-end text-info">
+                                            <t t-esc="customer.order_count"/>
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>
